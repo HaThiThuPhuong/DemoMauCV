@@ -1,0 +1,349 @@
+body {
+    margin: 0; /* Xóa khoảng cách bên ngoài */
+    padding: 0; /* Xóa khoảng cách bên trong */
+    font-family: Arial, sans-serif; /* Chọn font chữ */
+    background-image: url('images/background.jpg');
+    background-size: 100% 100%; /* Giãn nở vừa vặn */
+    background-position: center; /* Căn giữa ảnh */
+    background-repeat: no-repeat; /* Không lặp lại ảnh */
+    z-index: -1;
+}
+
+/* Lớp overlay */
+.overlay {
+    position: fixed; /* Cố định lớp phủ */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Màu mờ đen */
+    z-index: 0; /* Đặt bên dưới tất cả các thành phần khác */
+}
+
+/* Container */
+.container {
+    position: relative; /* Để nội dung được đặt trên ảnh nền */
+    z-index: 2; /* Đảm bảo form nằm trên nền */
+    background-color: rgba(255, 255, 255, 0.8); /* Nền trắng với độ trong suốt */
+    width: 900px; /* Chiều rộng của container */
+    margin: 50px auto; /* Giữa trang với khoảng cách 30px */
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2); /* Tạo bóng cho container */
+}
+
+.bouncing-balls {
+    position: absolute; /* Để chúng nổi lên ở trên cùng */
+    top: 0; /* Đặt ở trên cùng của khung */
+    left: 0; /* Đặt ở bên trái của khung */
+    width: 100%; /* Chiếm toàn bộ chiều rộng */
+    height: 100%; /* Chiếm toàn bộ chiều cao */
+    overflow: hidden; /* Ẩn các phần tử ngoài vùng nhìn thấy */
+    pointer-events: none; /* Không cho phép tương tác với bong bóng */
+    z-index: 1;
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.5; /* Độ mờ cho bong bóng */
+    animation: float 5s infinite; /* Hiệu ứng nổi */
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+.bubble1 {
+    width: 150px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.3);
+    top: 20%;
+    left: 10%;
+    animation-duration: 6s; /* Thay đổi thời gian nổi */
+}
+
+.bubble2 {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.3);
+    top: 50%;
+    right: 15%;
+    animation-duration: 8s; /* Thay đổi thời gian nổi */
+}
+
+.bubble3 {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.3);
+    top: 30%;
+    left: 60%;
+    animation-duration: 7s; /* Thay đổi thời gian nổi */
+}
+
+
+/* Phần trên */
+.top-section {
+    display: flex; /* Sử dụng flexbox cho bố cục */
+    border: 1px solid #ccc; /* Viền xung quanh phần trên */
+}
+
+/* Phần bên trái */
+.left-section {
+    width: 35%; /* Chiều rộng phần bên trái */
+    padding: 20px; /* Padding cho phần bên trái */
+    text-align: center; /* Canh giữa nội dung */
+    display: flex; /* Sử dụng flexbox cho bố cục */
+    flex-direction: column; /* Xếp theo cột */
+    align-items: center; /* Canh giữa các phần tử */
+    background: radial-gradient(circle at 35% 20%, rgba(238, 137, 54, 0.5), rgba(255, 255, 255, 0) 30%); /* Đốm màu gradient cho phần bên phải */
+}
+
+/* Hình ảnh đại diện */
+.profile-picture {
+    width: 240px; /* Chiều rộng hình đại diện */
+    height: 240px; /* Chiều cao hình đại diện */
+    background-color: #ddd; /* Màu nền cho hình đại diện */
+    border-radius: 50%; /* Làm tròn hình ảnh */
+    margin-bottom: 20px; /* Khoảng cách phía dưới hình ảnh */
+    background-size: cover; /* Làm đầy hình ảnh trong khung */
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-picture img {
+    width: 100%;
+    height: auto;
+    position: relative;
+    z-index: 2;
+    transition: opacity 0.5s ease;
+}
+
+.profile-picture::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('old-image.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    transition: opacity 0.5s ease;
+    opacity: 1;
+}
+
+.profile-picture:hover::before {
+    opacity: 0; /* Làm mờ ảnh cũ khi hover */
+}
+
+/* Tên */
+#letter-icon {
+    font-size: 32px; /* Tăng kích thước chữ */
+    font-weight: bold; /* In đậm chữ */
+    text-align: center; /* Canh giữa chữ */
+}
+
+#job-title {
+    font-size: 24px; /* Đặt cỡ chữ cho ô này */
+    text-align: center; /* Căn giữa nội dung trong ô này */
+    width: 270px; /* Đặt chiều rộng cho ô này nếu cần */
+}
+
+/* Nhập liệu chỉnh sửa */
+.editable-input {
+    color: #000; /* Đặt màu chữ bạn muốn hiển thị */
+    background-color: transparent; /* Đặt nền ô nhập liệu thành trong suốt */
+    border: none; /* Nếu bạn không muốn viền, có thể thêm thuộc tính này */
+    width: 100%; /* Chiều rộng 100% */
+    margin: 15px 0; /* Khoảng cách trên và dưới */
+    padding: 8px; /* Padding bên trong */
+    font-size: 14px; /* Kích thước font */
+}
+
+textarea {
+    background-color: transparent; /* Làm nền trong suốt */
+    color: #000; /* Màu chữ */
+    font-size: 16px; /* Đổi kích cỡ chữ */
+    width: 270px; /* Đặt chiều rộng */
+    height: 120px; /* Đặt chiều cao */
+}
+
+.no-border {
+    border: none; /* Ẩn viền */
+    background-color: transparent; /* Nếu bạn muốn nền trong suốt */
+    resize: none; /* Ngăn người dùng thay đổi kích thước */
+    outline: none; /* Ẩn đường viền khi được chọn */
+}
+
+/* Thông tin cá nhân */
+.personal-info {
+    margin-bottom: 10px; /* Khoảng cách dưới cùng */
+}
+
+/* Định dạng cho chữ mờ */
+.dimmed {
+    color: rgba(0, 0, 0, 0.5); /* Màu chữ mờ */
+    font-size: 14px; /* Kích thước chữ */
+    font-weight: normal; /* Không in đậm */
+}
+
+/* Khi người dùng thay đổi giá trị */
+.editable-input:not(.changed) {
+    color: rgba(0, 0, 0, 0.5); /* Chữ mờ */
+}
+
+.editable-input.changed {
+    color: #000; /* Chữ đậm */
+    font-weight: bold; /* In đậm chữ */
+}
+.input-field, .editable-input {
+    width: 100%; /* Đặt chiều rộng để ô nhập không tràn ra ngoài */
+    max-width: 300px; /* Chiều rộng tối đa */
+    padding: 10px; /* Khoảng cách bên trong ô nhập */
+    box-sizing: border-box; /* Đảm bảo padding không làm tăng kích thước tổng thể */
+    margin-bottom: 10px; /* Khoảng cách giữa các ô nhập */
+    border: none; /* Ẩn đường viền */
+    background-color: transparent; /* Làm nền trong suốt */
+    outline: none; /* Ẩn đường viền khi ô nhập được chọn */
+    color: black; /* Màu chữ */
+    transition: background-color 0.2s ease; /* Hiệu ứng chuyển tiếp khi thay đổi màu nền */
+}
+
+/* Ẩn khung viền xám khi ô nhập có giá trị */
+.input-field:valid, .editable-input:valid {
+    background-color: transparent; /* Giữ nền trong suốt */
+}
+
+/* Hiện viền khi ô nhập được chọn */
+.input-field:focus, .editable-input:focus {
+    border: none; /* Không hiển thị viền */
+}
+
+/* Thay đổi màu chữ khi ô nhập được chọn */
+.input-field:focus, .editable-input:focus {
+    color: black; /* Màu chữ khi chọn */
+}
+
+/* Hiệu ứng hover để làm nổi bật ô nhập khi di chuột qua */
+.input-field:hover, .editable-input:hover {
+    background-color: transparent; /* Giữ nền trong suốt khi di chuột */
+}
+
+/* Tiêu đề thông tin cá nhân */
+.personal-info h2 {
+    border: 1px solid #ccc; /* Viền cho tiêu đề */
+    color: #000; /* Màu chữ */
+    text-align: center; /* Canh giữa chữ */
+    font-size: 16px; /* Kích thước chữ */
+    font-weight: bold; /* Chữ đậm */
+    padding: 10px; /* Padding cho tiêu đề */
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.info-item i {
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+/* Phần bên phải */
+.right-section {
+    width: 65%; /* Chiều rộng phần bên phải */
+    padding: 20px; /* Padding cho phần bên phải */
+    background: radial-gradient(circle at 80% 78%, rgba(238, 137, 54, 0.5), rgba(255, 255, 255, 0) 25%); /* Đốm màu gradient cho phần bên phải */
+}
+
+/* Phần học vấn */
+.section {
+    margin-bottom: 10px; /* Khoảng cách dưới cùng */
+}
+
+/* Tiêu đề học vấn */
+.section h2 {
+    border: 1px solid #ccc; /* Viền cho tiêu đề */
+    color: #000; /* Màu chữ */
+    text-align: center; /* Canh giữa chữ */
+    font-size: 16px; /* Kích thước chữ */
+    font-weight: bold; /* Chữ đậm */
+    margin: 0; /* Xóa khoảng cách ngoài */
+    padding: 10px; /* Padding cho tiêu đề */
+}
+
+/* Nội dung học vấn */
+.content {
+    padding: 10px; /* Padding cho nội dung */
+}
+
+.content .editable-input,
+.content textarea {
+    width: calc(100% - 20px); /* Chiều rộng với khoảng cách */
+    margin: 5px 10px; /* Khoảng cách cho các ô nhập liệu */
+    padding: 8px; /* Padding cho các ô nhập liệu */
+}
+
+/* Phần dưới */
+.bottom-section {
+    display: flex; /* Sử dụng flexbox cho bố cục */
+    justify-content: space-between; /* Căn đều khoảng cách giữa các phần tử */
+    background: radial-gradient(circle at 10% 48%, rgba(238, 137, 54, 0.3), rgba(255, 255, 255, 0) 20%); /* Đốm màu gradient cho phần dưới */
+}
+
+/* Hộp phần */
+.section-box {
+    width: 30%; /* Chiều rộng hộp phần */
+    margin-bottom: 5px; /* Khoảng cách dưới cùng */
+}
+
+/* Tiêu đề hộp phần */
+.section-box h2 {
+    border: 1px solid #ccc; /* Viền cho tiêu đề */
+    color: #000; /* Màu chữ */
+    text-align: center; /* Canh giữa chữ */
+    font-size: 16px; /* Kích thước chữ */
+    font-weight: bold; /* Chữ đậm */
+    margin: 0; /* Xóa khoảng cách ngoài */
+    padding: 10px; /* Padding cho tiêu đề */
+}
+
+/* Nội dung hộp phần */
+.section-box .content {
+    padding: 3px; /* Padding cho nội dung */
+}
+
+.section-box .content .editable-input,
+.section-box .content textarea {
+    width: calc(100% - 10px); /* Chiều rộng với khoảng cách */
+    margin: 10px; /* Khoảng cách cho các ô nhập liệu */
+    padding: 8px; /* Padding cho các ô nhập liệu */
+}
+
+/* Nút bấm */
+.button-section {
+    display: flex; /* Dùng flex để bố trí các mục */
+    justify-content: center; /* Canh giữa các nút bấm */
+    gap: 15px; /* Khoảng cách giữa các nút bấm */
+    margin: 0px; /* Khoảng cách trên và dưới */
+    width: 100%; /* Đảm bảo nút chiếm toàn bộ chiều rộng */
+}
+
+/* Các nút bấm */
+.button-section button {
+    background-color: #ffcccb; /* Màu nền hồng nhạt */
+    color: #000; /* Thay đổi màu chữ thành đen để dễ đọc trên nền hồng nhạt */
+    border: none; /* Không có viền */
+    padding: 10px 20px; /* Padding cho nút bấm */
+    border-radius: 8px; /* Bo tròn góc */
+    font-size: 16px; /* Kích thước chữ */
+    cursor: pointer; /* Hiển thị con trỏ khi di chuột qua */
+    transition: background-color 0.3s; /* Hiệu ứng chuyển màu nền */
+}
+
+.button-section button:hover {
+    background-color: #ffa6a6; /* Màu nền nhạt hơn khi hover */
+}

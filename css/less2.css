@@ -1,0 +1,19 @@
+p{
+    color: aqua !important;
+    background-color: blueviolet;
+}
+#div-1{
+    background-color: rgb(235, 85, 98);
+    height: 200px;
+    width: 200px;
+}
+.div-3{
+    background-color: rgb(250, 225, 171);
+    height: 1rem;
+    width: 50%;
+}
+.div-4{
+    background-color: rgb(171, 208, 250);
+    height: 50vh;
+    width: 30vw;
+}

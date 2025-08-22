@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>Form Nhập Thông Tin</title>
+</head>
+<body>
+    <div class="outer-frame">
+        <div class="bouncing-balls">
+            <div class="bubble bubble1"></div>
+            <div class="bubble bubble2"></div>
+            <div class="bubble bubble3"></div>
+        </div>
+    </div>
+    <!--trên phải-->
+    <div class="container">
+        <div class="top-section">
+            <div class="left-section">
+                <div class="profile-picture">
+                    <label for="file-input">
+                        <img id="profile-pic" src="default-pic.jpg" alt="Profile Picture">
+                    </label>
+                    <input id="file-input" type="file" accept="image/*" onchange="previewImage(event)">
+                </div>                
+                <input type="text" id="letter-icon" class="input-field" value="Họ và tên" maxlength="100" class="editable-input" />
+                <input type="text" id="job-title" class="input-field" value="Vị trí ứng tuyển" class="editable-input" />
+
+                <div class="personal-info">
+                    <h2>THÔNG TIN CÁ NHÂN</h2>
+                    <div class="info-item">
+                        <i class="fas fa-calendar-alt"></i>
+                        <input type="date" value="DD/MM/YY" class="editable-input" />
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <input type="tel" class="input-field" value="Số điện thoại" class="editable-input" />
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" class="input-field" value="email" class="editable-input" />
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-globe"></i>
+                        <input type="url" class="input-field" value="https://fb.com/topcv.vn" class="editable-input" />
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i> 
+                        <input type="text" class="input-field" value="Địa chỉ" class="editable-input" />
+                    </div>
+                </div>                
+            </div>
+
+            <!--trên trái-->
+            <div class="right-section">
+                <div class="section">
+                    <h2>HỌC VẤN</h2>
+                    <div class="content">
+                        <input type="text" class="input-field" class="bold" value="Tên trường học" class="editable-input" />
+                        <input type="text" class="input-field" class="bold" value="Bắt đầu" class="editable-input" id="startDate1"/> -
+                        <input type="text" class="input-field" class="bold" value="Kết thúc" class="editable-input" id="endDate1"/>
+                        <input type="text" class="input-field" class="bold" value="Ngành học/môn học" class="editable-input" />
+                        <input type="text" class="input-field" value="mô tả quá trình học tập hoặc thành tích của bạn" class="editable-input" />
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>KINH NGHIỆM LÀM VIỆC</h2>
+                    <div class="content">
+                        <input type="text" class="input-field" class="bold" value="Tên công ty" class="editable-input" />
+                        <input type="text" class="input-field" class="bold" value="Bắt đầu" class="editable-input" id="startDate2"/> -
+                        <input type="text" class="input-field" class="bold" value="Kết thúc" class="editable-input" id="endDate2"/>
+                        <input type="text" class="input-field" class="bold" value="Vị trí công việc" class="editable-input" />
+                        <textarea class="input-field" class="no-border">Mô tả kinh nghiệm làm việc của bạn</textarea>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>DỰ ÁN</h2>
+                    <div class="content">
+                        <input type="text" class="input-field" class="bold" value="Tên dự án" class="editable-input" />
+                        <input type="text" class="input-field" class="bold" value="Bắt đầu" class="editable-input" id="startDate3"/> -
+                        <input type="text" class="input-field" class="bold" value="Kết thúc" class="editable-input" id="endDate3"/>
+                        <input type="text" class="input-field" value="Khách hàng" class="editable-input" />
+                        <input type="text" class="input-field" value="Tên khách hàng" class="editable-input" />
+                        <input type="text" class="input-field" value="Số lượng người tham gia" class="editable-input" />
+                        <input type="number" class="input-field" value="" class="editable-input" />
+                        <input type="text" class="input-field" class="bold" value="vị trí" class="editable-input" />
+                        <input type="text" class="input-field" value="vị trí của bạn trong dự án" class="editable-input" />
+                        <textarea class="input-field" class="no-border">Mô tả vai trò, trách nhiệm của bạn trong dự án</textarea>
+                        <input type="text" class="input-field" value="Công nghệ sử dụng" class="editable-input" />
+                        <textarea class="input-field" class="no-border">Mô tả công nghệ bạn sử dụng</textarea>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>HOẠT ĐỘNG</h2>
+                    <div class="content">
+                        <input type="text" class="input-field" class="bold" value="Tên tổ chức" class="editable-input" />
+                        <input type="text" class="input-field" class="bold" value="Bắt đầu" class="editable-input" id="startDate4"/> - 
+                        <input type="text" class="input-field" class="bold" value="Kết thúc" class="editable-input" id="endDate4"/>
+                        <input type="text" class="input-field" class="bold" value="vị trí của bạn" class="editable-input" />
+                        <textarea class="input-field" class="no-border">Mô tả hoạt động</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- bên dưới-->
+        <div class="bottom-section">
+            <div class="section-box">
+                <h2>MỤC TIÊU NGHỀ NGHIỆP</h2>
+                <textarea class="input-field" class="no-border">Mục tiêu nghề nghiệp của bạn bao gồm mục tiêu ngắn hạn và dài hạn</textarea>
+            </div>
+
+            <div class="section-box">
+                <h2>CÁC KỸ NĂNG</h2>
+                <input type="text" class="input-field" class="bold" value="Tên kỹ năng" class="editable-input" />
+                <textarea class="input-field" class="no-border">Mô tả kỹ năng</textarea>
+                <input type="text" class="input-field" class="bold" value="" class="editable-input" />
+                <textarea class="input-field" class="no-border"></textarea>
+            </div>
+
+            <div class="section-box">
+                <h2>CHỨNG CHỈ</h2>
+                <div class="content">
+                    <input type="text" class="input-field" class="bold" value="Thời gian" class="editable-input" />
+                    <input type="text" class="input-field" value="Tên chứng chỉ" class="editable-input" />
+                </div>
+            </div>
+        </div>
+        <div class="button-section">
+            <button type="button" class="input-field" id="reset-button">Xóa toàn bộ thông tin</button>
+            <button type="button" class="input-field" id="save-button">Lưu thông tin</button>
+        </div>
+    </div>
+
+    <script src ="./scripts.js"></script>
+    
+</body>
+</html> 
